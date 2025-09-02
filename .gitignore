@@ -1,0 +1,37 @@
+# virtual environment
+venv
+
+# non-stylistic pycharm configs
+.idea
+
+# Mac Finder layout
+.DS_Store
+
+# IPython/Jupyter notebook checkpoints
+*.ipynb_checkpoints
+
+# Python 2.x & 3.x bytecode cache
+*.pyc
+*__pycache__
+
+# datasets
+datasets
+
+# compiled folders and files
+build
+*.egg-info
+*.cpp
+*.pyd
+*.so
+
+# VS Code workspace
+.vscode
+
+# Outputs
+results
+temp
+temp_grad
+experiment_results
+experiments_pc
+experiments_quality_retention
+experiments_thesis
