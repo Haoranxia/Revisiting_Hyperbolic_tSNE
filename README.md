@@ -2,34 +2,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-This repository contains the code for the paper:
-> Skrodzki, M., van Geffen, H., Chaves-de-Plaza, N.F., Höllt, T., Eisemann, E. and Hildebrandt, K., "Accelerating hyperbolic t-SNE", 2024, IEEE TCVG ([DOI: 10.1109/TVCG.2024.3364841](https://ieeexplore.ieee.org/document/10432970)).
-
-![teaser of the paper](teaser.png)
-
-If you use our code in your publications please consider citing:
-```
-@article{skrodzki2024hyperbolic,
-    title={Accelerating hyperbolic t-SNE},
-    author={Skrodzki, Martin and van Geffen, Hunter and Chaves-de-Plaza, Nicolas F. and H\"{o}llt, Thomas and Eisemann, Elmar and Hildebrandt, Klaus},
-    journal={IEEE Transactions on Visualization and Computer Graphics},
-    year={2024},
-    volume={30},
-    number={7},
-    pages={4403--4415},    
-    doi={10.1109/TVCG.2024.3364841},
-    eprint={[TODO](https://ieeexplore.ieee.org/document/10432970)}
-}
-```
-
-Please find the published version of the paper [here](https://ieeexplore.ieee.org/document/10432970).
 
 ## Setup
 
 You can set up the repository by building the provided Docker file calling `docker build --tag 'hyperbolic-tsne' .` in the folder where you cloned the repository. Alternatively, you can perform the following steps yourself:
 
 1. Install conda (we recommend using [miniconda](https://docs.conda.io/projects/miniconda/en/latest/))
-2. Create environment: `conda create --name=htsne python=3.9.16`
+2. Create environment: `n=3.9.16`
 3. Activate environment: `conda activate htsne`
 4. Install dependencies with pip: `pip install -r requirements.txt`
 5. Build Cython extensions: `python setup.py build_ext --inplace`

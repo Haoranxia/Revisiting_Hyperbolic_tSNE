@@ -305,68 +305,15 @@ def gradient_descent(
         # Perform the actual gradient descent step
         if isinstance(cf, HyperbolicKL):
             # Regular gradient descent
-            if vanilla:
-                # y = Model.exp_map(y, -learning_rate * grad * gradient_mask, n_samples)
-                res = np.empty((n_samples, 2), dtype=ctypes.c_double)
-                tsne.exp_map(y.reshape(n_samples, 2).astype(ctypes.c_double),
-                             (-learning_rate * grad * gradient_mask)
-                             .reshape(n_samples, 2)
-                             .astype(ctypes.c_double),
-                             res,
-                             cf.params["params"]["num_threads"])
-                y = res.ravel()
-
-            # Gradient descent with momentum
-            else:
-            #     inc = update * grad < 0.0
-            #     dec = np.invert(inc)
-            #     gains[inc] += 0.2
-            #     gains[dec] *= 0.8
-            #     np.clip(gains, min_gain, np.inf, out=gains)
-            #     grad *= gains
-            #     update = momentum * update - learning_rate * grad
-            #     # y = Model.exp_map(y, update * gradient_mask, n_samples)
-            #     res_exp = np.empty((n_samples, 2), dtype=ctypes.c_double)
-            #     tsne.exp_map(y.reshape(n_samples, 2).astype(ctypes.c_double),
-            #                  (update * gradient_mask)
-            #                  .reshape(n_samples, 2)
-            #                  .astype(ctypes.c_double),
-            #                  res_exp,
-            #                  cf.params["params"]["num_threads"])
-
-            #     res_log = np.empty((n_samples, 2), dtype=ctypes.c_double)
-            #     tsne.log_map(res_exp,
-            #                  y.reshape(n_samples, 2).astype(ctypes.c_double),
-            #                  res_log,
-            #                  cf.params["params"]["num_threads"])
-            #     y = res_exp.ravel()
-
-            #     update = res_log.ravel() * -1
-
-            # res_constrain = np.empty((n_samples, 2), dtype=ctypes.c_double)
-            # tsne.constrain(y.reshape(n_samples, 2).astype(ctypes.c_double),
-            #                res_constrain,
-            #                cf.params["params"]["num_threads"])
-            # y = res_constrain.ravel()
-
-                # TODO: (my own) Compute momentum #
-                # We have access to grad, velocities
-                # new velocities = gamma * old velocities + eta * gradient
-                # We perofrm the operations in-place
-                velocities *= momentum                  # exponential averaging
-                velocities -= learning_rate * grad      # add latest gradient term
-
-                # Exponenial map. Map euclidean update to hyperbolic space#
-                res_exp = np.empty((n_samples, 2), dtype=ctypes.c_double)
-                tsne.exp_map(
-                    y.reshape(n_samples, 2).astype(ctypes.c_double),
-                    (velocities * gradient_mask).reshape(n_samples, 2).astype(ctypes.c_double),
-                    res_exp,
-                    cf.params["params"]["num_threads"]
-                )
-                y = res_exp.ravel()
+            res = np.empty((n_samples, 2), dtype=ctypes.c_double)
+            tsne.exp_map(y.reshape(n_samples, 2).astype(ctypes.c_double),
+                            (-learning_rate * grad * gradient_mask)
+                            .reshape(n_samples, 2)
+                            .astype(ctypes.c_double),
+                            res,
+                            cf.params["params"]["num_threads"])
+            y = res.ravel()
                 
-
             # Constrain if we overshoot boundaries
             res_constrain = np.empty((n_samples, 2), dtype=ctypes.c_double)
             tsne.constrain(
