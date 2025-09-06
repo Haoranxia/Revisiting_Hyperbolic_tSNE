@@ -1,4 +1,4 @@
-# Accelerating hyperbolic t-SNE
+# Revisiting hyperbolic t-SNE: gradient derivation and limitations of the t-distribution
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
